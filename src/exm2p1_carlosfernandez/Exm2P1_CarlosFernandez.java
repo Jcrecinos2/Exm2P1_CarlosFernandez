@@ -79,46 +79,137 @@ public class Exm2P1_CarlosFernandez {
                     int Vidas = 8;
                     int indiceRandom = randomizador.nextInt(0, palarasFacil.length);
                     String PalabraJuego = palarasFacil[indiceRandom];
-                    String PalabraOculta = "";
-                    do {
-                        
-                    
-                    for (int i = 0; i < PalabraJuego.length(); i++) {
-                        PalabraOculta = "_";
-                    }
-                    System.out.println("Progreso: " + PalabraOculta);
-                    System.out.println("La palabra era " + PalabraJuego);
+                    char[] PalabraOculta = new char[PalabraJuego.length()];
 
-                    
-                    boolean EsValido = false;
+                    for (int i = 0; i < PalabraJuego.length(); i++) {
+                        PalabraOculta[i] = '_';
+                    }
+                    String PalabraComparada = "";
+
                     do {
-                        System.out.print("Ingrese un caracter: ");
-                        UsuarioIngresa = entrada.next().toLowerCase();
-                        if (UsuarioIngresa.length() == 0) {
-                            System.out.println("ERROR: No Ingreso nada");
-                        }else if(UsuarioIngresa.length() > 1){
-                            System.out.println("ERROR: ingrese solo 1 caracter porfavor");
-                        }else{
-                            EsValido = true;
+
+                        System.out.println("Vidas " + Vidas);
+                        System.out.print("Progreso:");
+                        ImprimirArrgelo(PalabraOculta);
+                        System.out.println();
+                        System.out.println("La palabra era " + PalabraJuego);
+
+                        boolean EsValido = false;
+                        do {
+                            System.out.print("Ingrese un caracter: ");
+                            UsuarioIngresa = entrada.next().toLowerCase();
+                            if (UsuarioIngresa.equals("")) {
+                                System.out.println("ERROR: No Ingreso nada");
+                            } else if (UsuarioIngresa.length() > 1) {
+                                System.out.println("ERROR: ingrese solo 1 caracter porfavor");
+                            } else {
+                                EsValido = true;
                             }
                         } while (!EsValido);
                         char CaracterIngresado = UsuarioIngresa.charAt(0);
+                        boolean EstaEnLaPalabra = false;
 
                         for (int i = 0; i < PalabraJuego.length(); i++) {
                             Actual = PalabraJuego.charAt(i);
                             if (Actual == CaracterIngresado) {
-                                System.out.println(CaracterIngresado + " es parte de la cadena ");
-//                                PalabraOculta.add(Actual);
-                            } else {
-                                System.out.println(CaracterIngresado + " no es parte de la cadena");
+                                PalabraOculta[i]=Actual;
+                                EstaEnLaPalabra = true;
                             }
-
                         }//FIN del for recorre la palabra y lo compara con lo ingresado 
+                        
+                        if (EstaEnLaPalabra) {
+                            System.out.println(CaracterIngresado+" esta en la cadena ");
+                        }else{
+                            System.out.println(CaracterIngresado+" no esta en la cadena ");
+                            Vidas--;
+                        }
+                        if (Vidas == 0) {
+                            System.out.println("Perdiste la palabra era: "+PalabraJuego);
+                            break;
+                        }
+                        
+
+                        for (int i = 0; i < PalabraJuego.length(); i++) {
+                            PalabraComparada+=PalabraOculta[i];
+                        }
+                        
+                        System.out.println("la palabra "+PalabraComparada);
+                        if (PalabraComparada==PalabraJuego) {
+                            System.out.println("Felicidades, ganaste esta ronda en modo facil, la cadena era:  "+PalabraJuego);
+                            break;
+                        }
 
                     } while (!Gano);
 
-                }//FIN del case 0
-            }//FIN del switch
+            }//FIN del case 0
+                
+            case 1 -> {
+                System.out.println("Iniciando Ahorcado en dificultad dificil");
+                int Vidas = 10;
+                int indiceRandom = randomizador.nextInt(0, palabrasDificil.length);
+                String PalabraJuego = palarasFacil[indiceRandom];
+                char[] PalabraOculta = new char[PalabraJuego.length()];
+
+                for (int i = 0; i < PalabraJuego.length(); i++) {
+                    PalabraOculta[i] = '_';
+                }
+
+                do {
+
+                    System.out.println("Vidas " + Vidas);
+                    System.out.print("Progreso:");
+                    ImprimirArrgelo(PalabraOculta);
+                    System.out.println();
+                    System.out.println("La palabra era " + PalabraJuego);
+
+                    boolean EsValido = false;
+                    do {
+                        System.out.print("Ingrese un caracter: ");
+                        UsuarioIngresa = entrada.next().toLowerCase();
+                        if (UsuarioIngresa.equals(" ")) {
+                            System.out.println("ERROR: No Ingreso nada");
+                        } else if (UsuarioIngresa.length() > 1) {
+                            System.out.println("ERROR: ingrese solo 1 caracter porfavor");
+                        } else {
+                            EsValido = true;
+                        }
+                    } while (!EsValido);
+                    char CaracterIngresado = UsuarioIngresa.charAt(0);
+                    boolean EstaEnLaPalabra = false;
+
+                    for (int i = 0; i < PalabraJuego.length(); i++) {
+                        Actual = PalabraJuego.charAt(i);
+                        if (Actual == CaracterIngresado) {
+                            PalabraOculta[i] = Actual;
+                            EstaEnLaPalabra = true;
+                        }
+                    }//FIN del for recorre la palabra y lo compara con lo ingresado 
+
+                    if (EstaEnLaPalabra) {
+                        System.out.println(CaracterIngresado + " esta en la cadena ");
+                    } else {
+                        System.out.println(CaracterIngresado + " no esta en la cadena ");
+                        Vidas--;
+                    }
+                    if (Vidas == 0) {
+                        System.out.println("Perdiste la palabra era: " + PalabraJuego);
+                        break;
+                    }
+
+                    String PalabraComparada = "";
+                    for (int i = 0; i < PalabraJuego.length(); i++) {
+                        PalabraComparada += PalabraOculta[i];
+                    }
+
+                    System.out.println(PalabraComparada);
+                    if (PalabraComparada == PalabraJuego) {
+                        System.out.println("Felicidades, ganaste esta ronda en modo dificil, la cadena era:  " + PalabraJuego);
+                        break;
+                    }
+
+                } while (!Gano);
+            }
+        }//FIN del switch
 
 
         
@@ -127,6 +218,30 @@ public class Exm2P1_CarlosFernandez {
         return Palabra;
     }//FIN del metodo para el Ahorcado
     
+    public static void SumaZN() {
+        int Size = 0;
+        boolean esValido = false;
+        do {
+            System.out.println("Ingrese un Size mayor o igual a 3 para una matrix nxn: ");
+            Size = entrada.nextInt();
+            
+            if (Size >= 3) {
+                esValido = true;
+            }else{
+                System.out.println("ERROR: Size debe de ser mayor o igual a 3");
+            }
+        } while (!esValido);
+
+    }//FIn del metodo Suma
     
+    public static void ImprimirArrgelo(char[] arreglo){
+        for (int i = 0; i < arreglo.length; i++) {
+            System.out.print(arreglo[i]);
+        }
+        
+    }//FIN del metodo imprimir arreglo 
+
+
+
 
 }//FIN de la clase 
