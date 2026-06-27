@@ -59,7 +59,6 @@ public class Exm2P1_CarlosFernandez {
         String Palabra = "";
         int vidas = 0;
         int dificultad = 0;
-        boolean Gano = false;
          char Actual = ' ';
         String UsuarioIngresa ="";
         String[] palarasFacil = {"hangman", "scanner", "validar", "ceviche", "strings", "3arrays", "algebra", "program",
@@ -70,6 +69,7 @@ public class Exm2P1_CarlosFernandez {
 
         System.out.print("Que Nivel de dificulta desea jugar (0=facil) (1= dificil): ");
         dificultad = entrada.nextInt();
+        entrada.nextLine();
         
  
         
@@ -79,15 +79,14 @@ public class Exm2P1_CarlosFernandez {
                     int Vidas = 8;
                     int indiceRandom = randomizador.nextInt(0, palarasFacil.length);
                     String PalabraJuego = palarasFacil[indiceRandom];
-                    char[] PalabraOculta = new char[PalabraJuego.length()];
-
+                    char [] PalabraOculta = new char[PalabraJuego.length()];
+                    
                     for (int i = 0; i < PalabraJuego.length(); i++) {
                         PalabraOculta[i] = '_';
                     }
-                    String PalabraComparada = "";
-
+                    boolean SALIR = false;
                     do {
-
+                        
                         System.out.println("Vidas " + Vidas);
                         System.out.print("Progreso:");
                         ImprimirArrgelo(PalabraOculta);
@@ -95,10 +94,11 @@ public class Exm2P1_CarlosFernandez {
                         System.out.println("La palabra era " + PalabraJuego);
 
                         boolean EsValido = false;
+                        
                         do {
                             System.out.print("Ingrese un caracter: ");
-                            UsuarioIngresa = entrada.next().toLowerCase();
-                            if (UsuarioIngresa.equals("")) {
+                            UsuarioIngresa = entrada.nextLine().toLowerCase();
+                            if (UsuarioIngresa.isEmpty()) {
                                 System.out.println("ERROR: No Ingreso nada");
                             } else if (UsuarioIngresa.length() > 1) {
                                 System.out.println("ERROR: ingrese solo 1 caracter porfavor");
@@ -123,23 +123,24 @@ public class Exm2P1_CarlosFernandez {
                             System.out.println(CaracterIngresado+" no esta en la cadena ");
                             Vidas--;
                         }
-                        if (Vidas == 0) {
+                        if (Vidas == 0   ) {
                             System.out.println("Perdiste la palabra era: "+PalabraJuego);
-                            break;
+                            SALIR = true;
                         }
                         
-
+                        String PalabraComparada ="";
                         for (int i = 0; i < PalabraJuego.length(); i++) {
                             PalabraComparada+=PalabraOculta[i];
                         }
                         
                         System.out.println("la palabra "+PalabraComparada);
-                        if (PalabraComparada==PalabraJuego) {
+                        if (PalabraComparada==PalabraJuego && PalabraOculta.length==PalabraJuego.length()) {
                             System.out.println("Felicidades, ganaste esta ronda en modo facil, la cadena era:  "+PalabraJuego);
+                            SALIR = true;
                             break;
                         }
 
-                    } while (!Gano);
+                    } while (!SALIR );
 
             }//FIN del case 0
                 
@@ -147,12 +148,13 @@ public class Exm2P1_CarlosFernandez {
                 System.out.println("Iniciando Ahorcado en dificultad dificil");
                 int Vidas = 10;
                 int indiceRandom = randomizador.nextInt(0, palabrasDificil.length);
-                String PalabraJuego = palarasFacil[indiceRandom];
+                String PalabraJuego = palabrasDificil[indiceRandom];
                 char[] PalabraOculta = new char[PalabraJuego.length()];
 
                 for (int i = 0; i < PalabraJuego.length(); i++) {
                     PalabraOculta[i] = '_';
                 }
+                  boolean SALIR = false;
 
                 do {
 
@@ -191,6 +193,7 @@ public class Exm2P1_CarlosFernandez {
                         System.out.println(CaracterIngresado + " no esta en la cadena ");
                         Vidas--;
                     }
+                    
                     if (Vidas == 0) {
                         System.out.println("Perdiste la palabra era: " + PalabraJuego);
                         break;
@@ -207,7 +210,7 @@ public class Exm2P1_CarlosFernandez {
                         break;
                     }
 
-                } while (!Gano);
+                } while (!SALIR);
             }
         }//FIN del switch
 
